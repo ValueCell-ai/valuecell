@@ -85,6 +85,7 @@ Welcome to join our Discord community to share feedback and issues you encounter
 - **Popular Market Data**: Cover US market, Crypto market, Hong Kong market, China market and more
 - **Multi-Agent Framework Compatible**: Support Langchain, Agno by A2A Protocol for research and development integration
 - **Exchange Connectivity**: Live routing to OKX and Binance, featuring built-in guardrails
+- [CoinGecko Crypto Spot MCP](https://mcpstamp.com/free-servers/coingecko-crypto-spot-mcp/) provides free zero-key crypto spot prices and market cap lookups for MCP-connected financial agents
 
 # Quick Start
 
