@@ -45,10 +45,11 @@ def test_minimax_provider_is_registered() -> None:
         "https://api.minimaxi.com/v1",
     ],
 )
-def test_openai_compatible_flash_boundary_preserves_effort_and_content(
-    base_url: str,
+@pytest.mark.parametrize("model_id", ["MiniMax-M3.1-Flash", "MiniMax-M4"])
+def test_openai_adaptive_model_preserves_effort_and_content(
+    base_url: str, model_id: str,
 ) -> None:
-    model = MiniMaxProvider(_provider_config(base_url)).create_model()
+    model = MiniMaxProvider(_provider_config(base_url, model_id)).create_model()
     captured_payloads: list[dict] = []
 
     def capture(request: httpx.Request) -> httpx.Response:
@@ -101,7 +102,7 @@ def test_openai_compatible_flash_boundary_preserves_effort_and_content(
                     "content": [{"type": "text", "text": "hello"}],
                 }
             ],
-            "model": "MiniMax-M3.1-Flash",
+            "model": model_id,
             "reasoning_effort": "max",
         }
     ]
@@ -114,8 +115,9 @@ def test_openai_compatible_flash_boundary_preserves_effort_and_content(
         "https://api.minimaxi.com/anthropic",
     ],
 )
-def test_anthropic_flash_boundary_sends_output_effort(base_url: str) -> None:
-    model = MiniMaxProvider(_provider_config(base_url)).create_model()
+@pytest.mark.parametrize("model_id", ["MiniMax-M3.1-Flash", "MiniMax-M4"])
+def test_anthropic_adaptive_model_sends_output_effort(base_url: str, model_id: str) -> None:
+    model = MiniMaxProvider(_provider_config(base_url, model_id)).create_model()
     captured_requests: list[tuple[str, dict]] = []
 
     def capture(request: httpx.Request) -> httpx.Response:
@@ -152,7 +154,7 @@ def test_anthropic_flash_boundary_sends_output_effort(base_url: str) -> None:
         (
             f"{base_url}/v1/messages",
             {
-                "model": "MiniMax-M3.1-Flash",
+                "model": model_id,
                 "max_tokens": 4096,
                 "messages": [{"role": "user", "content": "hello"}],
                 "output_config": {"effort": "max"},
@@ -239,8 +241,9 @@ def test_provider_yaml_contains_target_models_and_endpoints() -> None:
     models = {model["id"]: model for model in config["models"]}
 
     assert config["default_model"] == "MiniMax-M3.1-Flash"
-    assert [model["id"] for model in config["models"][:2]] == [
+    assert [model["id"] for model in config["models"][:3]] == [
         "MiniMax-M3.1-Flash",
+        "MiniMax-M4",
         "MiniMax-M3",
     ]
     assert config["endpoints"] == {
@@ -255,6 +258,7 @@ def test_provider_yaml_contains_target_models_and_endpoints() -> None:
             "docs_root": "https://platform.minimaxi.com/docs",
         },
     }
+    assert models["MiniMax-M4"]["max_output_tokens"] == 262144
     assert models["MiniMax-M3.1-Flash"]["context_length"] == 1000000
     assert models["MiniMax-M3.1-Flash"]["max_output_tokens"] == 524288
     assert models["MiniMax-M3.1-Flash"]["supported_inputs"] == [
