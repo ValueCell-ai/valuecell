@@ -521,14 +521,14 @@ class MiniMaxProvider(ModelProvider):
             return Claude(**model_params)
 
         try:
-            from agno.models.openai import OpenAILike
+            from valuecell.adapters.models.minimax import MiniMaxOpenAIChat
         except ImportError:
             raise ImportError(
                 "agno package not installed. Install with: pip install agno"
             )
 
         request_params = params.get("request_params")
-        return OpenAILike(
+        return MiniMaxOpenAIChat(
             id=model_id,
             api_key=self.config.api_key,
             base_url=base_url,

@@ -4,6 +4,8 @@ from pathlib import Path
 import httpx
 import pytest
 import yaml
+from agno.models.message import Message
+from agno.tools.function import Function
 
 from valuecell.adapters.models.factory import (
     MiniMaxProvider,
@@ -32,6 +34,86 @@ def _provider_config(
         models=config["models"],
         parameters={},
     )
+
+
+@pytest.mark.parametrize("model_id", ["MiniMax-M4", "MiniMax-M3.1-Flash"])
+def test_openai_tool_continuation_keeps_reasoning(model_id: str) -> None:
+    model = MiniMaxProvider(
+        _provider_config("https://api.minimax.io/v1", model_id)
+    ).create_model()
+    reasoning = "Read the latest value before answering."
+    tool_call = {
+        "id": "call_value",
+        "type": "function",
+        "function": {"name": "lookup", "arguments": "{}"},
+    }
+    requests: list[dict] = []
+
+    def lookup() -> str:
+        return "42"
+
+    def capture(request: httpx.Request) -> httpx.Response:
+        requests.append(json.loads(request.content))
+        first_turn = len(requests) == 1
+        message = {"role": "assistant", "content": "Checking." if first_turn else "42"}
+        if first_turn:
+            message.update(reasoning_content=reasoning, tool_calls=[tool_call])
+        return httpx.Response(
+            200,
+            json={
+                "id": "chatcmpl-test",
+                "object": "chat.completion",
+                "created": 0,
+                "model": model_id,
+                "choices": [
+                    {
+                        "index": 0,
+                        "message": message,
+                        "finish_reason": "tool_calls" if first_turn else "stop",
+                    }
+                ],
+            },
+        )
+
+    fn = Function.from_callable(lookup)
+    with httpx.Client(transport=httpx.MockTransport(capture)) as client:
+        model.client_params = {"http_client": client}
+        result = model.response(
+            messages=[Message(role="user", content="Check the value.")],
+            tools=[{"type": "function", "function": fn.to_dict()}],
+            functions={"lookup": fn},
+        )
+    assert result.content.endswith("42")
+    assert len(requests) == 2
+    assert requests[1]["messages"][1:] == [
+        {
+            "role": "assistant",
+            "content": "Checking.",
+            "reasoning_content": reasoning,
+            "tool_calls": [tool_call],
+        },
+        {"role": "tool", "tool_call_id": "call_value", "content": "42"},
+    ]
+
+
+@pytest.mark.parametrize("model_id", ["MiniMax-M3", "MiniMax-M2.7", "custom-model"])
+def test_other_models_keep_standard_openai_tool_history(model_id: str) -> None:
+    model = MiniMaxProvider(
+        _provider_config("https://api.minimax.io/v1", model_id)
+    ).create_model()
+    message = Message(
+        role="assistant",
+        content="Checking.",
+        reasoning_content="detail",
+        tool_calls=[
+            {
+                "id": "call_value",
+                "type": "function",
+                "function": {"name": "lookup", "arguments": "{}"},
+            }
+        ],
+    )
+    assert "reasoning_content" not in model._format_message(message)
 
 
 def test_minimax_provider_is_registered() -> None:
