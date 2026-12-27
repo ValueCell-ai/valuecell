@@ -293,6 +293,15 @@
         "secretKey": "シークレットキー",
         "passphrase": "パスフレーズ",
         "testConnection": "接続テスト",
+        "hyperliquid": {
+          "account": "メインウォレットのアドレス",
+          "key": "APIウォレットの秘密鍵",
+          "safety": "ここにはAPIウォレットの秘密鍵のみを入力してください。メインウォレットの秘密鍵を入力したり、APIウォレットに送金したりしないでください。",
+          "summary": "ArbitrumのUSDCが必要ですか？",
+          "hint": "まずHyperliquidでメインアカウントの残高を確認してください。ネイティブUSDCが必要な場合は、外部サービスのBitpontで受取額と手数料を確認できます。その後、メインウォレットからHyperliquidに別途入金してください。",
+          "bridge": "BaseからArbitrumへUSDCをブリッジ",
+          "swap": "ArbitrumでETHをUSDCに交換"
+        },
         "test": {
           "success": "接続成功！",
           "failed": "接続に失敗しました。APIキー、シークレットキー、またはパスフレーズを確認してください。"

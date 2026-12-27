@@ -293,6 +293,15 @@
         "secretKey": "Secret Key",
         "passphrase": "Passphrase",
         "testConnection": "測試連接",
+        "hyperliquid": {
+          "account": "主錢包地址",
+          "key": "API 錢包私鑰",
+          "safety": "此處僅需填寫 API 錢包私鑰。請勿輸入主錢包私鑰，也不要向 API 錢包轉帳。",
+          "summary": "需要 Arbitrum 上的 USDC？",
+          "hint": "請先在 Hyperliquid 核對主帳戶餘額。如需原生 USDC，可選擇在第三方服務 Bitpont 查看實收金額及手續費。兌換或跨鏈後，仍需使用主錢包另行在 Hyperliquid 入金。",
+          "bridge": "將 USDC 從 Base 跨鏈至 Arbitrum",
+          "swap": "在 Arbitrum 上將 ETH 兌換成 USDC"
+        },
         "test": {
           "success": "連接成功！",
           "failed": "連接失敗。請檢查您的 API Key, Secret Key 或 Passphrase。"
