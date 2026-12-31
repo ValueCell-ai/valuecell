@@ -20,7 +20,11 @@ const LinkButton: FC<LinkButtonProps> = ({ className, url, children }) => {
         "cursor-pointer text-sm underline underline-offset-4",
         className,
       )}
-      onClick={() => (isTauriApp ? openUrl(url) : window.open(url, "_blank"))}
+      onClick={() =>
+        isTauriApp
+          ? openUrl(url)
+          : window.open(url, "_blank", "noopener,noreferrer")
+      }
     >
       {children}
     </button>

@@ -11,6 +11,7 @@ import { Spinner } from "@/components/ui/spinner";
 import PngIcon from "@/components/valuecell/icon/png-icon";
 import { EXCHANGE_ICONS } from "@/constants/icons";
 import { withForm } from "@/hooks/use-form";
+import { HyperliquidFunding } from "./hyperliquid-funding";
 
 export const EXCHANGE_OPTIONS = [
   {
@@ -224,11 +225,12 @@ export const ExchangeForm = withForm({
                     {(exchangeId) => {
                       return exchangeId === "hyperliquid" ? (
                         <>
+                          <HyperliquidFunding />
                           <form.AppField name="wallet_address">
                             {(field) => (
                               <field.TextField
                                 label={t(
-                                  "strategy.form.exchanges.walletAddress",
+                                  "strategy.form.exchanges.hyperliquid.account",
                                 )}
                                 placeholder={getPlaceholder(
                                   exchangeId || "",
@@ -241,7 +243,9 @@ export const ExchangeForm = withForm({
                           <form.AppField name="private_key">
                             {(field) => (
                               <field.PasswordField
-                                label={t("strategy.form.exchanges.privateKey")}
+                                label={t(
+                                  "strategy.form.exchanges.hyperliquid.key",
+                                )}
                                 placeholder={getPlaceholder(
                                   exchangeId || "",
                                   "private_key",
