@@ -23,8 +23,10 @@ for (const [lng, translation] of Object.entries({ en, ja, zhCN, zhTW })) {
     expect(html).toContain(copy.summary);
     expect(html).toContain("Bitpont");
     expect(html).toContain(copy.bridge);
+    expect(html).toContain(copy.bridgeBnb);
+    expect(html).toContain(copy.bridgeOptimism);
     expect(html).toContain(copy.swap);
-    expect(html.match(/type="button"/g)).toHaveLength(2);
+    expect(html.match(/type="button"/g)).toHaveLength(4);
     expect(html).not.toContain("<input");
     expect(html).not.toContain("strategy.form.");
   });

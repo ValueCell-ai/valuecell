@@ -299,6 +299,8 @@
           "safety": "Use only the API wallet key here. Never enter your main wallet key or send funds to the API wallet.",
           "summary": "Need USDC on Arbitrum?",
           "hint": "Check your main account on Hyperliquid first. If you need native USDC, review the amount and fees on Bitpont, an optional third-party service. Then deposit separately on Hyperliquid using your main wallet.",
+          "bridgeBnb": "Bridge Binance-Peg USDC from BNB Smart Chain to Arbitrum",
+          "bridgeOptimism": "Bridge USDC from Optimism to Arbitrum",
           "bridge": "Bridge USDC from Base to Arbitrum",
           "swap": "Swap ETH for USDC on Arbitrum"
         },

@@ -299,6 +299,8 @@
           "safety": "ここにはAPIウォレットの秘密鍵のみを入力してください。メインウォレットの秘密鍵を入力したり、APIウォレットに送金したりしないでください。",
           "summary": "ArbitrumのUSDCが必要ですか？",
           "hint": "まずHyperliquidでメインアカウントの残高を確認してください。ネイティブUSDCが必要な場合は、外部サービスのBitpontで受取額と手数料を確認できます。その後、メインウォレットからHyperliquidに別途入金してください。",
+          "bridgeBnb": "BNB Smart ChainからArbitrumへBinance-Peg USDCをブリッジ",
+          "bridgeOptimism": "OptimismからArbitrumへUSDCをブリッジ",
           "bridge": "BaseからArbitrumへUSDCをブリッジ",
           "swap": "ArbitrumでETHをUSDCに交換"
         },

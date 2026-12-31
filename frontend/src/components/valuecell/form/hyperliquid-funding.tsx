@@ -21,6 +21,18 @@ export function HyperliquidFunding() {
           </LinkButton>
           <LinkButton
             className="text-left text-foreground"
+            url="https://www.bitpont.com/bridge/evm-56/usdc/arbitrum/usdc/"
+          >
+            {t("strategy.form.exchanges.hyperliquid.bridgeBnb")}
+          </LinkButton>
+          <LinkButton
+            className="text-left text-foreground"
+            url="https://www.bitpont.com/bridge/optimism/usdc/arbitrum/usdc/"
+          >
+            {t("strategy.form.exchanges.hyperliquid.bridgeOptimism")}
+          </LinkButton>
+          <LinkButton
+            className="text-left text-foreground"
             url="https://www.bitpont.com/swap/arbitrum/eth/usdc/"
           >
             {t("strategy.form.exchanges.hyperliquid.swap")}
